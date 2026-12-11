@@ -47,7 +47,7 @@ vainfo 2>/dev/null | head -n 12
      }
      ```
    - 生效与验收：`systemctl --user restart pipewire pipewire-pulse wireplumber`，用 `pw-top` 核实输出设备与播放器采样率一致且 `ERR = 0`。
-2. **USB-C DAC 切换**：若用户接了带内置 DAC 的音箱/解码器（如漫步者 N300），用 `aplay -l` 与 `pactl list sinks short` 定位 USB Sink，`pactl set-default-sink <sink>` 切换，并检查 `/proc/asound/card*/stream0` 确认 `S24_3LE` 与 `Momentary freq = 96000 Hz`。
+2. **USB-C DAC 切换**：若用户接了带内置 DAC 的音箱/解码器（如漫步者 N300），先确认音箱顶部输入源已切到 USB 模式（N300 为红灯）且使用支持数据传输的 USB-C 线（纯充电线不会出现在 `lsusb`）；再用 `aplay -l` 与 `pactl list sinks short` 定位 USB Sink，`pactl set-default-sink <sink>` 切换，并检查 `/proc/asound/card*/stream0` 确认 `S24_3LE` 与 `Momentary freq = 96000 Hz`。
 3. **EasyEffects 调音**：
    - Flatpak 用户级免密安装：`flatpak install --user -y flathub com.github.wwmm.easyeffects`
    - 后台常驻：`--service-mode`，并写入 `~/.config/autostart/easyeffects-service.desktop`
@@ -70,6 +70,6 @@ vainfo 2>/dev/null | head -n 12
 - **网络 sysctl**（`/etc/sysctl.d/99-perf-net.conf`）：`net.core.default_qdisc = fq`、`net.ipv4.tcp_congestion_control = bbr`、`net.ipv4.tcp_fastopen = 3`、`net.ipv4.tcp_mtu_probing = 1`、`net.core.netdev_max_backlog = 16384`、`vm.vfs_cache_pressure = 50`。
 - **Intel Wi-Fi 6 (AX200/AX210)**（`/etc/modprobe.d/iwlwifi-opt.conf`）：`options iwlwifi power_save=0 uapsd_disable=1`、`options iwlmvm power_scheme=1`。
 - **高能效 CPU 策略**：AMD `amd-pstate-epp` / Intel `intel_pstate` 推荐 `tuned-adm profile balanced`（`powersave` 调速器 + `balance_performance` EPP），避免常驻 `performance` 白烧电。
-- **Btrfs + 无缓存 SSD**：确认 `compress=zstd:1,discard=async,noatime`（改 `/etc/fstab` 前必备份并跑 `findmnt --verify`），尽量保持剩余空间 > 15%（100GB+）。
+- **Btrfs + 无缓存 SSD**：确认 `compress=zstd:1,discard=async,noatime`（改 `/etc/fstab` 前必备份并跑 `findmnt --verify`），尽量保持剩余空间 > 15%（100GB+）；清理大文件（如 `~/Downloads` 里的系统 ISO/旧安装包、`~/.gradle/caches`）后可执行 `sync` 稍等片刻再看 `df -h` 确认 Btrfs 空间回收完成。
 - **鼠标 1:1 原始输入**：`gsettings set org.gnome.desktop.peripherals.mouse accel-profile 'flat'`。
 - **双系统 GRUB 提速**：备份 `/etc/default/grub` 后改 `GRUB_TIMEOUT=2` 并重建 `grub.cfg`。
