@@ -17,6 +17,7 @@
 - 如果你想要复古 CRT + 温馨像素风的前端视觉规范，安装 `cozy-crt-pixelpunk/`
 - 如果你想创建、改进、评测自己的 skill，安装 `skill-creator/`
 - 如果你是 nolo-cli 用户，需要编码代理中自动获得 CLI 操作指导，安装 `nolo-cli/`
+- 如果你想对 Linux / macOS / Windows 桌面电脑做音频无损直通、音箱/耳机调音、4K 显示/硬解、Wi-Fi/路由器与高能效全栈调优，安装 `desktop-tune/`
 
 安装步骤见 [INSTALL.md](INSTALL.md)。
 
@@ -35,6 +36,7 @@
 - `cozy-crt-pixelpunk/`
 - `skill-creator/`
 - `nolo-cli/`
+- `desktop-tune/`（跨平台 Linux / macOS / Windows 桌面全栈调优）
 - `nolo-plan/`（源归档，默认不安装）
 
 每个 skill 至少包含一个 `SKILL.md`。
